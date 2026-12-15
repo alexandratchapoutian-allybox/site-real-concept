@@ -22,7 +22,7 @@ def main():
     name, subject = sys.argv[1], sys.argv[2]
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     out = os.path.join(root, "img", name + ".webp")
-    payload = {"model": os.environ.get("OPENAI_IMAGE_MODEL", "gpt-image-1"), "prompt": subject + "\n\n" + STYLE,
+    payload = {"model": os.environ.get("OPENAI_IMAGE_MODEL", "gpt-image-2"), "prompt": subject + "\n\n" + STYLE,
                "size": "1536x1024", "quality": "medium", "n": 1}
     req = urllib.request.Request("https://api.openai.com/v1/images/generations", data=json.dumps(payload).encode(),
                                  headers={"Content-Type": "application/json"})
