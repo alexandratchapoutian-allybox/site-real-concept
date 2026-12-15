@@ -1,0 +1,672 @@
+<title>Real Concept · maquette 4</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap">
+<style>
+/* Layout : en-tête fixe, héro photo du Haillan, scène sticky (dessin SVG calé sur la perspective) + étapes qui défilent, puis sections pleine largeur sur fond anthracite. Un seul univers sombre, choisi d'après le deck Real Concept et le modèle Villa Plus. */
+:root{
+  --bg:#121a1c;          /* anthracite du deck, légèrement bleu-vert */
+  --panel:#1a2427;
+  --panel-2:#223035;
+  --fg:#eeebe6;
+  --muted:#9aa6a8;
+  --line:#ffffff1f;
+  --accent:#ee7e66;      /* corail du logo REAL CONCEPT */
+  --accent-ink:#1a1210;
+  --f-display:'Archivo','Arial Narrow',Arial,sans-serif;
+  --f-serif:'Instrument Serif','Times New Roman',serif;
+  --f-text:'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-text);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.eyebrow{font:600 12px/1 var(--f-text);letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+h1,h2,h3{font-family:var(--f-display);font-weight:800;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.6vw,56px);line-height:1.02}
+h2 em,h1 em{font-family:var(--f-serif);font-style:italic;font-weight:400;letter-spacing:0;color:var(--accent)}
+.rule{display:block;width:56px;height:2px;background:var(--accent);margin-top:22px}
+.lead{color:var(--muted);max-width:60ch;font-size:18px}
+section{padding-block:clamp(72px,10vw,128px)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.num{font-variant-numeric:tabular-nums}
+
+/* Bandeau maquette */
+.proto{background:var(--accent);color:var(--accent-ink);font:600 13px/1.3 var(--f-text);text-align:center;padding-block:7px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* En-tête */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.brand img{height:22px;width:auto}
+nav.main{display:flex;gap:24px;margin-left:auto}
+nav.main a{text-decoration:none;font-size:15px;color:var(--muted)}
+nav.main a:hover{color:var(--fg)}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 15px/1 var(--f-text);text-decoration:none;border-radius:2px;padding:13px 20px;border:1px solid transparent;cursor:pointer}
+.btn-accent{background:var(--accent);color:var(--accent-ink)}
+.btn-accent:hover{filter:brightness(1.08)}
+.btn-ghost{border-color:var(--line);color:var(--fg);background:transparent}
+.btn-ghost:hover{border-color:var(--fg)}
+@media (max-width:900px){nav.main{display:none} header.top .btn{margin-left:auto;padding:10px 14px;font-size:14px}}
+
+/* Héro */
+.hero{position:relative;min-height:min(86vh,820px);display:flex;align-items:flex-end;overflow:hidden;padding-block:0}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 55%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#121a1c33 0%,#121a1c00 35%,#121a1ccc 78%,var(--bg) 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-block:0 56px}
+.hero h1{font-size:clamp(44px,7.4vw,104px);line-height:.95;max-width:12ch}
+.hero .tag{font:500 clamp(18px,2vw,22px)/1.3 var(--f-text);margin:22px 0 0;color:var(--fg)}
+.hero .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;align-items:center}
+.hero .caption{position:absolute;right:max(20px,env(safe-area-inset-right,0px));top:24px;z-index:2;font:600 11px/1 var(--f-text);letter-spacing:.14em;text-transform:uppercase;background:#0009;padding:8px 10px;border-radius:4px}
+
+/* Chiffres */
+.figures{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border-block:1px solid var(--line)}
+.figures div{background:var(--bg);padding:26px 22px}
+.figures b{display:block;font:800 clamp(28px,3.4vw,42px)/1 var(--f-display)}
+.figures span{display:block;color:var(--muted);font-size:14px;margin-top:8px}
+@media (max-width:760px){.figures{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.note{font-size:13px;color:var(--muted);margin-top:12px}
+
+/* Scrollytelling */
+.story-head{padding-block:clamp(72px,10vw,120px) 24px}
+.story{position:relative;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:0}
+.stage{position:sticky;top:calc(env(safe-area-inset-top,0px) + 68px);height:calc(100vh - 68px);overflow:hidden;background:#0d1314}
+.stage svg{width:100%;height:100%;display:block}
+.stage .count{position:absolute;left:24px;top:20px;font:600 13px/1 var(--f-text);letter-spacing:.12em;text-transform:uppercase;background:#000a;padding:9px 12px;border-radius:4px}
+.stage .count b{color:var(--accent)}
+.stage .bar{position:absolute;left:0;bottom:0;height:3px;background:var(--accent);width:16.6%;transition:width .5s ease}
+.steps{padding:0 max(20px,env(safe-area-inset-right,0px)) 30vh 44px}
+.step{min-height:78vh;display:flex;flex-direction:column;justify-content:center;opacity:.38;transition:opacity .4s}
+.step.on{opacity:1}
+.step .k{font:800 64px/1 var(--f-display);color:transparent;-webkit-text-stroke:1px var(--muted)}
+.step.on .k{-webkit-text-stroke-color:var(--accent)}
+.step h3{font-size:clamp(26px,2.6vw,34px);margin-top:12px}
+.step p{color:var(--muted);max-width:44ch}
+.step .metier{display:inline-flex;align-self:flex-start;margin-top:10px;font:600 13px/1 var(--f-text);letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--accent);color:var(--accent);border-radius:2px;padding:8px 12px;text-decoration:none}
+/* calques de la scène */
+#sc .layer{transition:opacity .7s ease}
+#sc .draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 1.2s ease}
+#sc .shown .draw{stroke-dashoffset:0}
+@media (max-width:900px){
+  .story{grid-template-columns:minmax(0,1fr)}
+  .stage{height:46vh;z-index:5}
+  .steps{padding:0 max(20px,env(safe-area-inset-right,0px)) 20vh max(20px,env(safe-area-inset-left,0px))}
+  .step{min-height:62vh}
+  .step .k{font-size:44px}
+}
+@media (prefers-reduced-motion:reduce){#sc .layer,#sc .draw,.step,.stage .bar{transition:none}}
+
+/* Métiers */
+.metiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:48px}
+.metier-card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:26px 22px 24px;display:flex;flex-direction:column;gap:12px;text-decoration:none;min-width:0;transition:border-color .2s,transform .2s}
+.metier-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.metier-card .n{font:800 15px/1 var(--f-display);color:var(--accent)}
+.metier-card h3{font-size:24px}
+.metier-card p{color:var(--muted);margin:0;font-size:15.5px}
+.metier-card .more{margin-top:auto;font-weight:600;font-size:14px}
+@media (max-width:1000px){.metiers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.metiers{grid-template-columns:minmax(0,1fr)}}
+.team-line{margin-top:28px;color:var(--muted);font-size:15px}
+
+/* Trouver un local */
+.finder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:48px;align-items:start}
+.search{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:22px;display:grid;gap:14px;margin-top:30px}
+.search label{font-size:13px;color:var(--muted);display:grid;gap:6px}
+.search select{font:500 16px var(--f-text);background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:4px;padding:12px}
+.results{display:grid;gap:14px}
+.lot{display:grid;grid-template-columns:200px minmax(0,1fr);background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.lot img{width:100%;height:100%;object-fit:cover;min-height:150px}
+.lot div{padding:18px 20px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.lot h3{font-size:21px}
+.lot .meta{color:var(--muted);font-size:14.5px}
+.lot .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.lot .tags span{font-size:12px;border:1px solid var(--line);border-radius:2px;padding:4px 9px;color:var(--muted)}
+.empty{color:var(--muted);padding:20px;border:1px dashed var(--line);border-radius:6px}
+@media (max-width:900px){.finder{grid-template-columns:minmax(0,1fr)} }
+@media (max-width:520px){.lot{grid-template-columns:minmax(0,1fr)} .lot img{height:180px}}
+
+/* Réalisations */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.filters button{font:500 14px var(--f-text);background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:2px;padding:9px 14px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.ref{background:none;border:0;padding:0;text-align:left;color:inherit;font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:12px;min-width:0}
+.ref .ph{aspect-ratio:4/3;overflow:hidden;border-radius:4px;background:var(--panel);position:relative}
+.ref .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.ref:hover .ph img{transform:scale(1.04)}
+.ref .ph .badge{position:absolute;left:10px;top:10px;font:600 11px/1 var(--f-text);letter-spacing:.1em;text-transform:uppercase;background:var(--accent);color:var(--accent-ink);padding:6px 8px;border-radius:3px}
+.ref .where{font:600 12px/1 var(--f-text);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.ref h3{font-size:22px}
+.ref .line{color:var(--muted);font-size:14.5px}
+.ref .kpis{display:flex;gap:18px;font-size:14px}
+.ref .kpis b{font-family:var(--f-display);font-size:18px}
+@media (max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
+dialog{border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:8px;padding:0;width:min(920px,calc(100vw - 32px));max-height:calc(100vh - 48px)}
+dialog::backdrop{background:#000b}
+dialog .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+dialog img{width:100%;height:100%;object-fit:cover;min-height:260px}
+dialog .txt{padding:28px;display:flex;flex-direction:column;gap:12px;min-width:0}
+dialog .close{align-self:flex-end;background:none;border:1px solid var(--line);color:var(--fg);border-radius:2px;width:38px;height:38px;cursor:pointer;font-size:18px}
+dialog dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:6px 0 0}
+dialog dt{color:var(--muted);font-size:14px}
+dialog dd{margin:0;font-weight:600}
+@media (max-width:700px){dialog .in{grid-template-columns:minmax(0,1fr)} dialog img{height:220px;min-height:0}}
+
+/* Le groupe */
+.groupe{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:30px}
+.person img{aspect-ratio:3/4;object-fit:cover;object-position:50% 25%;width:100%;height:auto;border-radius:4px;filter:grayscale(1) contrast(1.05)}
+.person h3{font-size:20px;margin-top:12px}
+.person p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.org{width:100%;height:auto}
+.org text{font-family:var(--f-text);fill:var(--fg)}
+@media (max-width:900px){.groupe{grid-template-columns:minmax(0,1fr)}}
+
+/* Contact */
+.contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px}
+.wizard{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:26px;margin-top:30px}
+.wizard .prog{display:flex;gap:6px;margin-bottom:22px}
+.wizard .prog i{flex:1;height:3px;background:var(--line);border-radius:2px}
+.wizard .prog i.on{background:var(--accent)}
+.wizard fieldset{border:0;padding:0;margin:0}
+.wizard legend{font:700 22px/1.2 var(--f-display);margin-bottom:16px}
+.choices{display:flex;flex-wrap:wrap;gap:10px}
+.choices label{cursor:pointer}
+.choices input{position:absolute;opacity:0;pointer-events:none}
+.choices span{display:inline-block;border:1px solid var(--line);border-radius:2px;padding:11px 16px;font-size:15px}
+.choices input:checked+span{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.choices input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.wizard .nav{display:flex;justify-content:space-between;margin-top:24px;gap:10px}
+.wizard .done{color:var(--fg)}
+.coords{border-left:1px solid var(--line);padding-left:32px;display:grid;gap:22px;align-content:start}
+.coords h3{font-size:18px}
+.coords p{margin:4px 0 0;color:var(--muted)}
+.coords .tel{font:700 20px var(--f-display);color:var(--fg)}
+@media (max-width:900px){.contact{grid-template-columns:minmax(0,1fr)} .coords{border-left:0;padding-left:0}}
+footer{border-top:1px solid var(--line);padding-block:36px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
+footer img{height:18px;width:auto}
+
+/* v2 : scène plein écran, photos de chantier en fondu au défilement */
+.story2{position:relative}
+.stage2{position:sticky;top:calc(env(safe-area-inset-top,0px) + 68px);height:calc(100vh - 68px);overflow:hidden;background:#0d1314}
+.stage2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:45% 60%;opacity:0;will-change:opacity,transform;transform:scale(1.04)}
+.stage2 img[data-i="1"]{opacity:1}
+.stage2::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#121a1ccc 0%,#121a1c55 34%,#121a1c00 60%);pointer-events:none}
+.stage2 .count{position:absolute;right:max(20px,env(safe-area-inset-right,0px));top:20px;z-index:3;font:600 13px/1 var(--f-text);letter-spacing:.12em;text-transform:uppercase;background:#000a;padding:9px 12px;border-radius:4px}
+.stage2 .count b{color:var(--accent)}
+.stage2 .ticks{position:absolute;right:max(20px,env(safe-area-inset-right,0px));bottom:26px;z-index:3;display:flex;gap:6px;list-style:none;margin:0;padding:0}
+.stage2 .ticks li{font:600 12px/1 var(--f-text);padding:8px 9px;border-radius:3px;background:#000a;color:var(--muted)}
+.stage2 .ticks li.on{background:var(--accent);color:var(--accent-ink)}
+.stage2 .bar{position:absolute;left:0;bottom:0;height:3px;background:var(--accent);width:0;z-index:3}
+.steps2{position:relative;z-index:4;margin-top:calc(-100vh + 68px);padding:0 max(20px,env(safe-area-inset-left,0px)) 40vh}
+.steps2 .step{min-height:92vh;display:flex;flex-direction:column;justify-content:center;opacity:1}
+.steps2 .step>*{max-width:420px}
+.steps2 .step h3,.steps2 .step p,.steps2 .step .k,.steps2 .step .metier{text-shadow:0 1px 12px #000c}
+.steps2 .step p{color:var(--fg)}
+.steps2 .step .k{font:800 72px/1 var(--f-display);color:transparent;-webkit-text-stroke:1.5px var(--accent)}
+.steps2 .step{padding-left:max(0px,calc((100vw - 1240px)/2))}
+.steps2 .step .card{background:#121a1cd9;backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:6px;padding:24px}
+@media (max-width:760px){
+  .stage2::after{background:linear-gradient(180deg,#121a1c00 40%,#121a1ce6 100%)}
+  .steps2 .step{justify-content:flex-end;padding-bottom:12vh;min-height:100vh}
+  .steps2 .step .k{font-size:48px}
+  .stage2 .ticks{display:none}
+}
+@media (prefers-reduced-motion:reduce){.stage2 img{transform:none}}
+
+/* Intro v3 : scène sticky plein écran, un mot par image, puis la photo coupée en 4 bandes = 4 métiers */
+.intro{position:relative;height:calc(6 * (100vh - 68px))}
+.istage{position:sticky;top:calc(env(safe-area-inset-top,0px) + 68px);height:calc(100vh - 68px);overflow:hidden;background:#0d1314}
+.istage .ph,.split .strip{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.istage .ph{opacity:0;will-change:opacity,transform}
+.film{position:absolute;inset:0;width:100%;height:100%;display:block}
+.split .strip,.labels a,.cuts,.sky-logo{opacity:1}
+.split .kb{animation:kb 18s ease-in-out infinite alternate;transform-origin:30% 60%}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.05)}}
+@media (prefers-reduced-motion:reduce){.split .kb{animation:none}}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,#121a1cd0 0%,#121a1c66 40%,#121a1c00 70%),linear-gradient(0deg,#121a1caa 0%,#121a1c00 40%);pointer-events:none}
+.split{position:absolute;inset:0}
+.split .strip{clip-path:polygon(calc(var(--l) + 6%) 0,calc(var(--r) + 6%) 0,calc(var(--r) - 6%) 100%,calc(var(--l) - 6%) 100%);opacity:0;will-change:opacity}
+.cuts{position:absolute;inset:0;width:100%;height:100%;z-index:2;opacity:0}
+.cuts line{stroke:#fff;stroke-opacity:.75;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.sky-logo{position:absolute;left:50%;top:13%;width:min(64vw,760px);height:auto;z-index:3;opacity:0;transform:translateX(-50%);filter:drop-shadow(0 4px 24px #0006)}
+.say{position:absolute;left:max(20px,calc((100vw - 1240px)/2 + 20px));right:20px;top:50%;transform:translateY(-50%);z-index:3;opacity:0;pointer-events:none;text-shadow:0 2px 24px #000a}
+.say.s0 .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;text-shadow:none}
+.cue0{position:absolute;left:50%;transform:translateX(-50%);top:calc(13% + min(64vw,760px)*0.163 + 22px);z-index:3;margin:0;font:600 13px/1 var(--f-text);letter-spacing:.12em;text-transform:uppercase;color:#fff;text-shadow:0 1px 10px #000c;white-space:nowrap}
+@media (max-width:700px){.cue0{top:calc(9% + 80vw*0.163 + 16px)}}
+.say h1{font-size:clamp(44px,7.2vw,104px);line-height:.96;max-width:12ch;margin-top:14px}
+.say .cue{margin-top:28px;color:var(--fg);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+.say.big b{display:block;font:800 clamp(40px,11vw,180px)/.88 var(--f-display);text-transform:uppercase;letter-spacing:-.02em;color:#fff}
+.say.big .n{display:block;font:600 14px/1 var(--f-text);letter-spacing:.16em;color:var(--accent);margin-bottom:18px}
+.say.big .sub{display:block;margin-top:22px;font:400 italic clamp(22px,2.4vw,32px)/1.2 var(--f-serif);max-width:28ch}
+.labels{position:absolute;inset:0;z-index:3;pointer-events:none}
+.labels a{position:absolute;bottom:clamp(40px,8vh,90px);left:var(--c);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;text-align:center;white-space:nowrap;text-decoration:none;color:#fff;font:800 clamp(16px,2.3vw,36px)/1 var(--f-display);text-transform:uppercase;letter-spacing:-.01em;background:linear-gradient(0deg,#121a1cd9 0%,#121a1c00 55%);opacity:0;text-shadow:0 2px 16px #000a}
+.labels{background:linear-gradient(0deg,#121a1cd9 0%,#121a1c00 45%)}
+.labels a{background:none!important}
+.labels a i{font:600 12px/1 var(--f-text);font-style:normal;letter-spacing:.16em;color:var(--accent);margin-bottom:12px}
+.labels a:hover{color:var(--accent)}
+.labels.on a{pointer-events:auto}
+.dots{position:absolute;right:max(20px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);z-index:4;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.dots li{width:8px;height:8px;border-radius:50%;background:#ffffff66}
+.dots li.on{background:var(--accent);transform:scale(1.4)}
+.istage .caption{position:absolute;right:max(20px,env(safe-area-inset-right,0px));top:18px;z-index:4;font:500 12px/1 var(--f-text);letter-spacing:.1em;text-transform:uppercase;background:#000a;padding:8px 10px;border-radius:3px}
+@media (max-width:700px){
+  .shade{background:linear-gradient(0deg,#121a1cdd 0%,#121a1c33 60%,#121a1c22 100%)}
+  .say{top:auto;bottom:12vh;transform:none}
+  .labels a{writing-mode:vertical-rl;bottom:auto;top:52%;left:var(--cm);transform:translate(-50%,-50%) rotate(180deg);font-size:24px}
+  .sky-logo{top:9%;width:80vw}
+  .labels a i{margin:0 0 10px}
+  .dots{display:none}
+  .say.big b{font-size:12vw}
+}
+@media (prefers-reduced-motion:reduce){.istage .ph{transform:none!important}}
+</style>
+
+<div class="proto">Maquette 4 pour le rendez-vous du jeudi 3 décembre 2026 · textes et chiffres repris du dossier de références, à valider</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Real Concept, accueil"><img src="img/logo.png" alt="REAL CONCEPT" width="600" height="98"></a>
+    <nav class="main" aria-label="Navigation principale">
+      <a href="#metiers">Métiers</a>
+      <a href="#local">Louer et acheter</a>
+      <a href="#realisations">Réalisations</a>
+      <a href="#groupe">Le groupe</a>
+    </nav>
+    <a class="btn btn-accent" href="#contact">Parler de votre projet</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Intro défilante : un mot fort par image, dès l'arrivée -->
+  <div class="intro" id="intro" aria-label="Accueil">
+    <div class="istage">
+      <canvas class="film" id="film" aria-hidden="true"></canvas>
+      <video class="ph" src="loops/amenager.mp4" poster="loops/amenager.webp" autoplay muted loop playsinline preload="auto" data-i="3"></video>
+      <img class="ph" src="img/chantier-6.webp" alt="" width="1534" height="1025" data-i="4">
+      <div class="split" id="split" aria-hidden="true">
+        <img class="strip kb" src="loops/bande-1-fixe.webp" alt="" style="--l:-20%;--r:25%"><video class="strip" src="loops/bande-2.mp4" poster="loops/bande-2.webp" autoplay muted loop playsinline preload="auto" style="--l:25%;--r:50%"></video><video class="strip" src="loops/bande-3.mp4" poster="loops/bande-3.webp" autoplay muted loop playsinline preload="auto" style="--l:50%;--r:75%"></video><video class="strip" src="loops/bande-4.mp4" poster="loops/bande-4.webp" autoplay muted loop playsinline preload="auto" style="--l:75%;--r:120%"></video>
+        <svg class="cuts" viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="31" y1="0" x2="19" y2="100"/><line x1="56" y1="0" x2="44" y2="100"/><line x1="81" y1="0" x2="69" y2="100"/></svg>
+      </div>
+      <div class="shade"></div>
+      <p class="cue0" id="cue0">Faites défiler ↓</p>
+      <img class="sky-logo" id="skylogo" src="img/logo-grand.webp" alt="REAL CONCEPT" width="1094" height="178">
+
+      <div class="say s0" data-i="4">
+        <p class="eyebrow">Real Concept · Bordeaux Métropole et Gironde</p>
+        <h1>L'immobilier au service de <em>votre entreprise</em>.</h1>
+        <p class="row"><a class="btn btn-accent" href="#local">Trouver un local</a> <a class="btn btn-ghost" href="#metiers">Nos métiers</a></p>
+      </div>
+      <div class="say big" data-i="1"><span class="n">01</span><b>Acquérir</b><span class="sub">Repérer et maîtriser le bon terrain, au bon endroit.</span></div>
+      <div class="say big" data-i="2"><span class="n">02</span><b>Construire</b><span class="sub">Concevoir et bâtir votre outil de travail, clés en main.</span></div>
+      <div class="say big" data-i="3"><span class="n">03</span><b>Aménager</b><span class="sub">Un site vivant, prêt à accueillir vos équipes et vos clients.</span></div>
+
+      <nav class="labels" id="labels" aria-label="Nos quatre métiers">
+        <a href="#metiers" style="--c:10.4%;--cm:12.5%"><i>01</i>Promotion</a>
+        <a href="#metiers" style="--c:33.3%;--cm:37.5%"><i>02</i>Investissement</a>
+        <a href="amo.html" style="--c:58.3%;--cm:62.5%"><i>03</i>AMO</a>
+        <a href="#metiers" style="--c:85.4%;--cm:87.5%"><i>04</i>Property</a>
+      </nav>
+
+      <ol class="dots" id="dots" aria-hidden="true"><li class="on"></li><li></li><li></li><li></li><li></li></ol>
+      <span class="caption">Les 5 Chemins · Le Haillan</span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="figures" role="list">
+      <div role="listitem"><b class="num">77,6 M€</b><span>de travaux sur les opérations livrées présentées</span></div>
+      <div role="listitem"><b class="num">51 300 m²</b><span>de bureaux, ateliers et laboratoires</span></div>
+      <div role="listitem"><b class="num">4</b><span>métiers, une seule équipe de pilotage</span></div>
+      <div role="listitem"><b>Gironde</b><span>Pessac, Bordeaux, Mérignac, Le Haillan, Canéjan, Floirac</span></div>
+    </div>
+    <p class="note">Totaux calculés à partir des 7 opérations livrées du dossier de références (octobre 2026). À valider avec Olivier et Frédéric.</p>
+  </div>
+
+  <!-- Métiers -->
+  <section id="metiers">
+    <div class="wrap">
+      <p class="eyebrow">Nos métiers</p>
+      <h2>Une réponse immobilière <em>adaptée</em> à chaque entreprise.</h2>
+      <span class="rule"></span>
+      <div class="metiers">
+        <a class="metier-card" href="amo.html">
+          <span class="n">01</span><h3>AMO</h3>
+          <p>Assistance à maîtrise d'ouvrage. Nous accompagnons le porteur de projet avec une équipe de spécialistes, du programme à la livraison.</p>
+          <span class="more">Découvrir l'AMO →</span>
+        </a>
+        <a class="metier-card" href="#metiers">
+          <span class="n">02</span><h3>Promotion &amp; CPI</h3>
+          <p>Acquisition, construction et aménagement. Des opérations proposées à la vente ou à la location clés en main.</p>
+          <span class="more">Page à venir</span>
+        </a>
+        <a class="metier-card" href="#metiers">
+          <span class="n">03</span><h3>Investissement</h3>
+          <p>Participer au montage des opérations et réunir les partenaires investisseurs adaptés à chaque projet.</p>
+          <span class="more">Page à venir</span>
+        </a>
+        <a class="metier-card" href="#metiers">
+          <span class="n">04</span><h3>Property</h3>
+          <p>Investissement et gestion immobilière : une présence qui prolonge la réalisation du bâtiment.</p>
+          <span class="more">Page à venir</span>
+        </a>
+      </div>
+      <p class="team-line">À chaque opération, une équipe adaptée : architectes, compétences techniques, investisseurs, banques et exploitants.</p>
+    </div>
+  </section>
+
+  <!-- Trouver un local -->
+  <section id="local" style="background:var(--panel)">
+    <div class="wrap finder">
+      <div>
+        <p class="eyebrow">Louer et acheter</p>
+        <h2>Trouvez votre <em>local</em>.</h2>
+        <span class="rule"></span>
+        <p class="lead">Une fiche par site, une page par commune : comme sur le site HA Invest, chaque bien est trouvable sur Google et par les assistants IA.</p>
+        <form class="search" id="search" onsubmit="return false">
+          <label for="q-commune">Commune
+            <select id="q-commune">
+              <option value="">Toutes les communes</option>
+              <option>Le Haillan</option>
+              <option>Canéjan</option>
+            </select>
+          </label>
+          <label for="q-type">Type de local
+            <select id="q-type">
+              <option value="">Tous les types</option>
+              <option value="activite">Activité et ateliers</option>
+              <option value="bureaux">Bureaux</option>
+              <option value="labo">Laboratoires</option>
+            </select>
+          </label>
+          <label for="q-offre">Offre
+            <select id="q-offre">
+              <option value="">Location ou vente</option>
+              <option value="location">Location</option>
+              <option value="vente">Vente</option>
+            </select>
+          </label>
+        </form>
+      </div>
+      <div class="results" id="results" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- Réalisations -->
+  <section id="realisations">
+    <div class="wrap">
+      <p class="eyebrow">Réalisations</p>
+      <h2>Des bâtiments au service de <em>l'activité</em>.</h2>
+      <span class="rule"></span>
+      <div class="filters" role="group" aria-label="Filtrer les réalisations">
+        <button type="button" data-f="" aria-pressed="true">Toutes</button>
+        <button type="button" data-f="amo" aria-pressed="false">AMO</button>
+        <button type="button" data-f="promo" aria-pressed="false">Promotion &amp; CPI</button>
+        <button type="button" data-f="invest" aria-pressed="false">Investissement &amp; Property</button>
+        <button type="button" data-f="dev" aria-pressed="false">En développement</button>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <dialog id="dlg" aria-labelledby="dlg-t">
+    <div class="in">
+      <img id="dlg-img" src="img/bersol.webp" alt="">
+      <div class="txt">
+        <button class="close" type="button" id="dlg-x" aria-label="Fermer">×</button>
+        <span class="eyebrow" id="dlg-w"></span>
+        <h3 id="dlg-t" style="font-size:30px"></h3>
+        <p id="dlg-d" style="color:var(--muted);margin:0"></p>
+        <dl id="dlg-dl"></dl>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Le groupe -->
+  <section id="groupe" style="background:var(--panel)">
+    <div class="wrap groupe">
+      <div>
+        <p class="eyebrow">Le groupe</p>
+        <h2>Deux associés, un <em>pilotage direct</em>.</h2>
+        <span class="rule"></span>
+        <div class="people">
+          <div class="person"><img src="img/olivier-portrait.webp" alt="Olivier Agnola" width="600" height="800"><h3>Olivier Agnola</h3><p>Associé · cogérant</p></div>
+          <div class="person"><img src="img/fred-portrait.webp" alt="Frédéric Demarest" width="600" height="800"><h3>Frédéric Demarest</h3><p>Associé · cogérant</p></div>
+        </div>
+      </div>
+      <div>
+        <svg class="org" viewBox="0 0 520 430" role="img" aria-label="Organisation : Frédéric Demarest détient 100 % de l'EURL FRED, Olivier Agnola 100 % de la SARL HA INVEST ; chacune détient 50 % de la SARL REAL CONCEPT, qui détient 50 % de la SCI IWHEN, aux côtés de l'EURL FRED et de la SARL HA INVEST à 25 % chacune.">
+          <g fill="none" stroke="#ffffff40" stroke-width="1.5">
+            <path d="M120 66 V112 M400 66 V112"/>
+            <path d="M120 168 V206 H260 M400 168 V206 H260 M260 206 V236"/>
+            <path d="M260 292 V340"/>
+            <path d="M60 168 V368 H190 M460 168 V368 H330"/>
+          </g>
+          <g font-size="13" fill="#9aa6a8">
+            <text x="128" y="94">100 %</text><text x="408" y="94">100 %</text>
+            <text x="150" y="200">50 %</text><text x="338" y="200">50 %</text>
+            <text x="268" y="322">50 %</text>
+            <text x="92" y="360">25 %</text><text x="400" y="360">25 %</text>
+          </g>
+          <g font-size="14" font-weight="600">
+            <rect x="30" y="20" width="180" height="46" rx="4" fill="#223035" stroke="#ffffff26"/><text x="120" y="48" text-anchor="middle">Frédéric Demarest</text>
+            <rect x="310" y="20" width="180" height="46" rx="4" fill="#223035" stroke="#ffffff26"/><text x="400" y="48" text-anchor="middle">Olivier Agnola</text>
+            <rect x="30" y="112" width="180" height="56" rx="4" fill="#223035" stroke="#ffffff26"/><text x="120" y="136" text-anchor="middle">EURL</text><text x="120" y="156" text-anchor="middle">FRED</text>
+            <rect x="310" y="112" width="180" height="56" rx="4" fill="#223035" stroke="#ffffff26"/><text x="400" y="136" text-anchor="middle">SARL</text><text x="400" y="156" text-anchor="middle">HA INVEST</text>
+            <rect x="160" y="236" width="200" height="56" rx="4" fill="#ee7e66"/><text x="260" y="260" text-anchor="middle" style="fill:#1a1210">SARL</text><text x="260" y="280" text-anchor="middle" style="fill:#1a1210">REAL CONCEPT</text>
+            <rect x="190" y="340" width="140" height="56" rx="4" fill="#223035" stroke="#ffffff26"/><text x="260" y="364" text-anchor="middle">SCI</text><text x="260" y="384" text-anchor="middle">IWHEN</text>
+          </g>
+        </svg>
+        <p class="note">Détention au 1er février 2026. REAL CONCEPT, SARL au capital de 300 000 €, RCS Bordeaux 841 368 327.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="wrap contact">
+      <div>
+        <p class="eyebrow">Contact</p>
+        <h2>Parlons de votre <em>prochain site</em>.</h2>
+        <span class="rule"></span>
+        <form class="wizard" id="wiz" novalidate>
+          <div class="prog" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+          <fieldset data-q="1">
+            <legend>Quel est votre besoin ?</legend>
+            <div class="choices">
+              <label><input type="radio" name="besoin" id="b1" value="louer" checked><span>Louer un local</span></label>
+              <label><input type="radio" name="besoin" id="b2" value="acheter"><span>Acheter</span></label>
+              <label><input type="radio" name="besoin" id="b3" value="construire"><span>Faire construire</span></label>
+              <label><input type="radio" name="besoin" id="b4" value="amo"><span>Être accompagné (AMO)</span></label>
+              <label><input type="radio" name="besoin" id="b5" value="investir"><span>Investir</span></label>
+            </div>
+          </fieldset>
+          <fieldset data-q="2" hidden>
+            <legend>Quelle surface ?</legend>
+            <div class="choices">
+              <label><input type="radio" name="surface" id="s1" value="-500"><span>Moins de 500 m²</span></label>
+              <label><input type="radio" name="surface" id="s2" value="500-2000" checked><span>500 à 2 000 m²</span></label>
+              <label><input type="radio" name="surface" id="s3" value="2000-5000"><span>2 000 à 5 000 m²</span></label>
+              <label><input type="radio" name="surface" id="s4" value="5000+"><span>Plus de 5 000 m²</span></label>
+            </div>
+          </fieldset>
+          <fieldset data-q="3" hidden>
+            <legend>Où cherchez-vous ?</legend>
+            <div class="choices">
+              <label><input type="radio" name="zone" id="z1" value="ouest" checked><span>Ouest bordelais (Mérignac, Le Haillan)</span></label>
+              <label><input type="radio" name="zone" id="z2" value="sud"><span>Sud (Pessac, Canéjan, Gradignan)</span></label>
+              <label><input type="radio" name="zone" id="z3" value="rive-droite"><span>Rive droite (Floirac)</span></label>
+              <label><input type="radio" name="zone" id="z4" value="gironde"><span>Ailleurs en Gironde</span></label>
+            </div>
+          </fieldset>
+          <fieldset data-q="4" hidden>
+            <legend>Pour quand ?</legend>
+            <div class="choices">
+              <label><input type="radio" name="delai" id="d1" value="6m" checked><span>Moins de 6 mois</span></label>
+              <label><input type="radio" name="delai" id="d2" value="12m"><span>6 à 12 mois</span></label>
+              <label><input type="radio" name="delai" id="d3" value="24m"><span>Plus d'un an</span></label>
+            </div>
+          </fieldset>
+          <p class="done" id="done" hidden>Merci. Sur le site en ligne, votre demande partira directement à Olivier et Frédéric. Dans cette maquette, rien n'est envoyé.</p>
+          <div class="nav">
+            <button type="button" class="btn btn-ghost" id="prev" disabled>Retour</button>
+            <button type="button" class="btn btn-accent" id="next">Continuer</button>
+          </div>
+        </form>
+      </div>
+      <aside class="coords" aria-label="Coordonnées">
+        <img src="img/bureaux.webp" alt="Bureaux de Real Concept au Cockpit, Bordeaux Technowest" width="1100" height="619" style="border-radius:4px;width:100%;height:auto;aspect-ratio:1100/619;object-fit:cover">
+        <div><h3>Nos bureaux</h3><p>Bordeaux Technowest · Le Cockpit, bureau 215<br>58 avenue Marcel Dassault, 33700 Mérignac</p></div>
+        <div><h3>Olivier Agnola</h3><p class="tel num">06 76 78 22 88</p><p>olivier.agnola@real-concept.eu</p></div>
+        <div><h3>Frédéric Demarest</h3><p class="tel num">06 18 78 81 24</p><p>frederic.demarest@real-concept.eu</p></div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="img/logo.png" alt="REAL CONCEPT" width="600" height="98">
+    <span>SARL au capital de 300 000 € · RCS Bordeaux 841 368 327</span>
+    <span>Mentions légales · Confidentialité</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* ---------- Intro v3 : 4 images + 4 mots, puis la photo coupée en 4 métiers ---------- */
+  var intro=document.getElementById('intro');
+  var ph=[].slice.call(intro.querySelectorAll('.ph'));
+  var says=[].slice.call(intro.querySelectorAll('.say'));
+  var strips=[].slice.call(intro.querySelectorAll('.split .strip'));
+  var labs=document.getElementById('labels'), la=[].slice.call(labs.querySelectorAll('a'));
+  var dots=[].slice.call(document.querySelectorAll('#dots li'));
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var mob=window.matchMedia('(max-width:700px)');
+  var cuts=intro.querySelector('.cuts'), skylogo=document.getElementById('skylogo');
+  var tk=false, shade=intro.querySelector('.shade');
+  function cl(x){return Math.max(0,Math.min(1,x))}
+  var cue0=document.getElementById('cue0');
+  /* Film du chantier (vidéo Kling découpée en 100 images, avancée au scroll) */
+  var film=document.getElementById('film'), ctx=film.getContext('2d'), N=100, frames=[], cur=-1;
+  function src(i){return 'frames-v2/f'+('00'+(i+1)).slice(-3)+'.webp'}
+  for(var i=0;i<N;i++){ (function(i){ var im=new Image(); im.onload=function(){ if(cur===i||cur<0) draw(i,true); }; im.src=src(i); frames[i]=im; })(i); }
+  function size(){ var d=Math.min(2,window.devicePixelRatio||1); film.width=film.clientWidth*d; film.height=film.clientHeight*d; cur=-1; }
+  function draw(i,force){
+    if(i===cur&&!force) return;
+    var k=i; while(k>0&&!(frames[k].complete&&frames[k].naturalWidth)) k--;
+    var im=frames[k]; if(!im||!im.naturalWidth) return;
+    var W=film.width,H=film.height,s=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;
+    ctx.drawImage(im,(W-w)*0.5,(H-h)*0.6,w,h); cur=i;
+  }
+  function fr(p){ if(p<1.15) return 0; if(p<2) return (p-1.15)/0.85*0.47; return Math.min(1,0.47+(p-2)/0.9*0.53); }
+  strips.forEach(function(v){ if(v.tagName!=='VIDEO') return; v.playbackRate=0.5; v.addEventListener('loadedmetadata',function(){v.playbackRate=0.5;}); if(reduce){v.removeAttribute('autoplay');v.pause();} });
+  size(); window.addEventListener('resize',function(){size();on();});
+  function update(){
+    tk=false;
+    var r=intro.getBoundingClientRect(), vh=intro.querySelector('.istage').offsetHeight;
+    var p=cl(-r.top/(r.height-vh))*5;   /* 0 les 4 métiers + logo, 1 acquérir, 2 construire, 3 aménager, 4-5 accroche */
+    draw(Math.round(fr(p)*(N-1)));
+    ph.forEach(function(im){
+      var j=+im.getAttribute('data-i'), o=j===0?1:cl((p-j)*2.2+1);
+      im.style.opacity=o;
+      if(!reduce) im.style.transform='scale('+(1.06-0.06*cl(p-j+0.5))+')';
+    });
+    says.forEach(function(el){
+      var j=+el.getAttribute('data-i'), o=cl(1.4-Math.abs(p-j)*2.6);
+      if(j===4) o=cl(1.4-(4-p)*2.6);
+      el.style.opacity=o; el.style.pointerEvents=o>.5?'auto':'none';
+      if(!reduce&&j<4) el.style.translate='0 '+((p-j)*-40)+'px';
+    });
+    var so=cl(1-(p-0.35)*2.4);                 /* la vue coupée en 4 s'efface vers le terrain nu */
+    strips.forEach(function(im){ im.style.opacity=so; });
+    cuts.style.opacity=so; cue0.style.opacity=cl(1-p*5);
+    skylogo.style.opacity=so; skylogo.style.transform='translateX(-50%) translateY('+((1-so)*-20)+'px)';
+    la.forEach(function(a){
+      a.style.opacity=so;
+      a.style.translate='0 '+((1-so)*24)+'px';
+    });
+    labs.classList.toggle('on',so>.6);
+    shade.style.opacity=1-0.55*so;
+    var n=Math.min(4,Math.round(p));
+    dots.forEach(function(d,k){d.classList.toggle('on',k===n)});
+  }
+  function on(){ if(!tk){tk=true;requestAnimationFrame(update);} }
+  window.addEventListener('scroll',on,{passive:true}); window.addEventListener('resize',on);
+  update();
+})();
+</script>
+<script>
+(function(){
+  /* ---------- Locaux ---------- */
+  var lots=[
+    {nom:'Les 5 Chemins',commune:'Le Haillan',img:'img/haillan.webp',types:['activite','bureaux'],offre:['location','vente'],meta:'Bâtiments d\'activité et bureaux · aéronautique, spatial et défense · permis obtenu',tags:['Activité','Bureaux','Location ou vente']},
+    {nom:'Bureaux et laboratoires',commune:'Canéjan',img:'img/canejan.webp',types:['bureaux','labo'],offre:['location'],meta:'1 500 m² · investissement et property · occupé par des entreprises de la santé et de l\'électronique',tags:['Bureaux','Laboratoires','Location']}
+  ];
+  var res=document.getElementById('results');
+  function renderLots(){
+    var c=document.getElementById('q-commune').value,t=document.getElementById('q-type').value,o=document.getElementById('q-offre').value;
+    var out=lots.filter(function(l){return(!c||l.commune===c)&&(!t||l.types.indexOf(t)>-1)&&(!o||l.offre.indexOf(o)>-1)});
+    res.innerHTML=out.length?out.map(function(l){return '<article class="lot"><img src="'+l.img+'" alt="'+l.nom+', '+l.commune+'" loading="lazy"><div><span class="eyebrow">'+l.commune+'</span><h3>'+l.nom+'</h3><p class="meta">'+l.meta+'</p><div class="tags">'+l.tags.map(function(x){return '<span>'+x+'</span>'}).join('')+'</div></div></article>'}).join('')
+      :'<p class="empty">Aucun local ne correspond pour l\'instant. Laissez-nous votre besoin : nous construisons aussi sur mesure.</p>';
+  }
+  ['q-commune','q-type','q-offre'].forEach(function(id){document.getElementById(id).addEventListener('change',renderLots)});
+  renderLots();
+
+  /* ---------- Réalisations ---------- */
+  var refs=[
+    {id:'haillan',f:['dev','promo','invest'],badge:'En développement',where:'Le Haillan',nom:'Les 5 Chemins',line:'Bâtiments d\'activité et bureaux pour l\'aéronautique, le spatial et la défense',img:'img/haillan.webp',k:[],d:{'Rôle':'Promoteur · investisseur','Architecte':'TVA Architecture','Statut':'Permis de construire obtenu'}},
+    {id:'bersol',f:['amo','invest'],where:'Pessac',nom:'Cœur Bersol',line:'Site multi-usages : bureaux, activité, laboratoires et services',img:'img/bersol.webp',k:[['20 000 m²','mission AMO'],['30 M€','travaux']],d:{'Mission':'AMO complète','Livraisons':'2018 à 2022','Architecte':'Hobo Architecture','Aussi':'7 000 m² en investissement et property'}},
+    {id:'fineheart',f:['promo'],where:'Pessac',nom:'FineHeart',line:'Un site adapté à la medtech : bureaux, salles blanches et laboratoires',img:'img/fineheart.webp',k:[['3 500 m²','programme'],['6 M€','travaux']],d:{'Mission':'Co-promotion, montage juridique locataire / investisseur','Architecte':'TVA Architecture','Statut':'Livré'}},
+    {id:'districash',f:['promo'],where:'Martignas',nom:'Distri Cash',line:'Rénovation d\'un bâtiment d\'activité et de bureaux',img:'img/districash.webp',k:[['5 000 m²','programme'],['2 M€','travaux']],d:{'Rôle':'Promoteur','Architecte':'TVA Architecture','Statut':'Livré'}},
+    {id:'floirac',f:['amo'],where:'Floirac',nom:'ZAC des Quais',line:'Bureaux et locaux d\'activité',img:'img/floirac.webp',k:[['10 000 m²','programme'],['8 M€','travaux']],d:{'Mission':'AMO complète','Livraisons':'2018 à 2022','Architecte':'Archi Concept'}},
+    {id:'upsilon',f:['amo'],where:'Bordeaux',nom:'Upsilon',line:'Bureaux et logements',img:'img/upsilon.webp',k:[['2 800 m²','programme'],['6,6 M€','travaux']],d:{'Mission':'AMO complète','Livraison':'2023','Architecte':'Hobo Architecture'}},
+    {id:'canejan',f:['invest'],where:'Canéjan',nom:'Bureaux et laboratoires',line:'Investissement et gestion d\'un site occupé par des entreprises innovantes',img:'img/canejan.webp',k:[['1 500 m²','bureaux et labos']],d:{'Mission':'Investissement et property','Utilisateurs':'Elysia Bioscience, Cosmoya, Neo Earth, Ciele Inovelec'}},
+    {id:'giscours',f:['amo','dev'],badge:'En développement',where:'Margaux',nom:'Château Giscours',line:'Nouveau chai, rénovation du château classé et restaurant',img:'img/giscours.webp',k:[],d:{'Mission':'AMO complète','Architecte':'Daniel Roméo'}},
+    {id:'babel',f:['promo'],where:'Bordeaux',nom:'The Babel Community',line:'Coliving, coworking, fitness et restaurant',img:'img/babel.webp',k:[['8 500 m²','programme'],['230','lits']],d:{'Mission':'Montage et co-promotion','Coût travaux':'25 M€','Architecte':'Nadau Architecture'}}
+  ];
+  var grid=document.getElementById('grid');
+  function renderRefs(f){
+    grid.innerHTML=refs.filter(function(r){return !f||r.f.indexOf(f)>-1}).map(function(r){
+      return '<button type="button" class="ref" data-id="'+r.id+'"><div class="ph"><img src="'+r.img+'" alt="'+r.nom+', '+r.where+'" loading="lazy">'+(r.badge?'<span class="badge">'+r.badge+'</span>':'')+'</div><span class="where">'+r.where+'</span><h3>'+r.nom+'</h3><span class="line">'+r.line+'</span>'+(r.k.length?'<span class="kpis">'+r.k.map(function(k){return '<span><b class="num">'+k[0]+'</b> '+k[1]+'</span>'}).join('')+'</span>':'')+'</button>';
+    }).join('');
+  }
+  renderRefs('');
+  document.querySelectorAll('.filters button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.filters button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+      renderRefs(b.dataset.f);
+    });
+  });
+  var dlg=document.getElementById('dlg');
+  grid.addEventListener('click',function(e){
+    var b=e.target.closest('.ref'); if(!b) return;
+    var r=refs.filter(function(x){return x.id===b.dataset.id})[0];
+    document.getElementById('dlg-img').src=r.img; document.getElementById('dlg-img').alt=r.nom;
+    document.getElementById('dlg-w').textContent=r.where;
+    document.getElementById('dlg-t').textContent=r.nom;
+    document.getElementById('dlg-d').textContent=r.line;
+    var dl=document.getElementById('dlg-dl'); dl.innerHTML='';
+    r.k.forEach(function(k){dl.insertAdjacentHTML('beforeend','<dt>'+k[1]+'</dt><dd class="num">'+k[0]+'</dd>')});
+    Object.keys(r.d).forEach(function(k){dl.insertAdjacentHTML('beforeend','<dt>'+k+'</dt><dd>'+r.d[k]+'</dd>')});
+    if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open','');
+  });
+  document.getElementById('dlg-x').addEventListener('click',function(){dlg.close()});
+  dlg.addEventListener('click',function(e){if(e.target===dlg) dlg.close()});
+
+  /* ---------- Formulaire ---------- */
+  var q=1, fs=[].slice.call(document.querySelectorAll('#wiz fieldset')), bars=[].slice.call(document.querySelectorAll('#wiz .prog i'));
+  var prev=document.getElementById('prev'), next=document.getElementById('next'), done=document.getElementById('done');
+  function go(n){
+    q=n; fs.forEach(function(f){f.hidden=+f.dataset.q!==q}); bars.forEach(function(b,i){b.classList.toggle('on',i<Math.min(q,4))});
+    prev.disabled=q===1; done.hidden=q!==5; next.hidden=q===5; next.textContent=q===4?'Envoyer':'Continuer';
+  }
+  next.addEventListener('click',function(){go(q+1)});
+  prev.addEventListener('click',function(){go(Math.max(1,q-1))});
+})();
+</script>

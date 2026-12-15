@@ -1,0 +1,7 @@
+# Pages générées par _build/build.py (Netlify les reconstruit à chaque publication)
+/*.html
+/sitemap.xml
+/robots.txt
+/llms.txt
+__pycache__/
+.DS_Store
